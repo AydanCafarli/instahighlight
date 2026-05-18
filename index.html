@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>InstaHighlight</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+  <div class="bg">
+    <div class="blob b1"></div>
+    <div class="blob b2"></div>
+    <div class="blob b3"></div>
+    <div class="grid-overlay"></div>
+  </div>
+
+  <header>
+    <div class="logo">
+      <div class="logo-icon">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+          <rect x="2" y="2" width="20" height="20" rx="6" stroke="url(#g1)" stroke-width="2"/>
+          <circle cx="12" cy="12" r="4" stroke="url(#g1)" stroke-width="2"/>
+          <circle cx="17.5" cy="6.5" r="1.5" fill="url(#g1)"/>
+          <defs>
+            <linearGradient id="g1" x1="2" y1="2" x2="22" y2="22">
+              <stop offset="0%" stop-color="#f09433"/>
+              <stop offset="50%" stop-color="#e1306c"/>
+              <stop offset="100%" stop-color="#405de6"/>
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
+      <span>InstaHighlight</span>
+    </div>
+    <div class="badge">v1.0</div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-tag">✦ Avtomatik Aşkarlama</div>
+    <h1>Instagram Linklərini<br/><span class="gradient-text">Anında Rənglə</span></h1>
+    <p>HTML kodunu yapışdır — biz <strong>instagram.com</strong> linklərini tapıb vurğulayacağıq</p>
+  </section>
+
+  <main>
+    <div class="app-grid">
+
+      <div class="panel" id="inputPanel">
+        <div class="panel-top">
+          <div class="panel-label">
+            <span class="dot-label"></span>
+            HTML Daxil Et
+          </div>
+          <button class="chip-btn" onclick="loadSample()">Nümunə yüklə</button>
+        </div>
+        <textarea id="input" placeholder="<a href='https://instagram.com/someone'>Profil</a>" spellcheck="false"></textarea>
+        <div class="panel-bottom">
+          <span class="char-count" id="charCount">0 simvol</span>
+          <button class="run-btn" onclick="highlight()">
+            <span>İşlə</span>
+            <div class="run-icon">→</div>
+          </button>
+        </div>
+      </div>
+
+      <div class="stats-col">
+        <div class="stat-ring">
+          <svg viewBox="0 0 80 80" width="80" height="80">
+            <circle cx="40" cy="40" r="34" fill="none" stroke="#1a1a2e" stroke-width="8"/>
+            <circle cx="40" cy="40" r="34" fill="none" stroke="url(#ringGrad)" stroke-width="8"
+              stroke-dasharray="213" stroke-dashoffset="213" stroke-linecap="round"
+              id="ringCircle" style="transition:stroke-dashoffset 0.8s ease"/>
+            <defs>
+              <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#f09433"/>
+                <stop offset="100%" stop-color="#e1306c"/>
+              </linearGradient>
+            </defs>
+          </svg>
+          <div class="ring-number" id="linkCount">0</div>
+        </div>
+        <div class="stat-label">Instagram<br/>link tapıldı</div>
+        <div class="arrow-down">⇣</div>
+      </div>
+
+      <div class="panel" id="outputPanel">
+        <div class="panel-top">
+          <div class="panel-label">
+            <span class="dot-label active"></span>
+            Nəticə
+          </div>
+          <button class="chip-btn" id="copyBtn" onclick="copyHtml()" disabled>Kopyala</button>
+        </div>
+        <div id="preview" class="preview-area">
+          <div class="empty-state">
+            <div class="empty-icon">◇</div>
+            <p>Nəticə burada görünəcək</p>
+          </div>
+        </div>
+        <div class="panel-bottom">
+          <span class="char-count" id="foundInfo">—</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="links-section" id="linksSection" style="display:none">
+      <div class="links-header">
+        <span>✦ Tapılan Instagram Linkləri</span>
+      </div>
+      <div class="links-grid" id="linksList"></div>
+    </div>
+  </main>
+
+  <footer>
+    <p>Instagram linklərini <code>instagram.com</code> domeninə görə aşkarlayır</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
